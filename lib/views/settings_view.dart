@@ -673,6 +673,12 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         hour: notificationHour,
         minute: notificationMinute,
       ),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(useMaterial3: true),
+          child: child!,
+        );
+      },
     );
 
     if (pickedTime != null) {

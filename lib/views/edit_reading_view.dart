@@ -58,7 +58,18 @@ class _EditReadingViewState extends ConsumerState<EditReadingView> {
   }
 
   void pickTime(BuildContext context) async {
-    time = await showTimePicker(context: context, initialTime: time) ?? time;
+    time =
+        await showTimePicker(
+          context: context,
+          initialTime: time,
+          builder: (context, child) {
+            return Theme(
+              data: Theme.of(context).copyWith(useMaterial3: true),
+              child: child!,
+            );
+          },
+        ) ??
+        time;
     setState(() {});
   }
 
