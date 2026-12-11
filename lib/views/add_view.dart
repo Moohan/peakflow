@@ -67,8 +67,16 @@ class _AddViewState extends ConsumerState<AddView> {
           context: context,
           initialTime: time,
           builder: (context, child) {
+            final theme = Theme.of(context);
+            if (theme.useMaterial3) {
+              return child!;
+            }
             return Theme(
-              data: Theme.of(context).copyWith(useMaterial3: true),
+              data: ThemeData.from(
+                colorScheme: theme.colorScheme,
+                textTheme: theme.textTheme,
+                useMaterial3: true,
+              ),
               child: child!,
             );
           },
