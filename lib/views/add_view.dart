@@ -63,8 +63,25 @@ class _AddViewState extends ConsumerState<AddView> {
 
   void pickTime(BuildContext context) async {
     time =
-        await showTimePicker(context: context, initialTime: TimeOfDay.now()) ??
-        TimeOfDay.now();
+        await showTimePicker(
+          context: context,
+          initialTime: time,
+          builder: (context, child) {
+            final theme = Theme.of(context);
+            if (theme.useMaterial3) {
+              return child!;
+            }
+            return Theme(
+              data: ThemeData.from(
+                colorScheme: theme.colorScheme,
+                textTheme: theme.textTheme,
+                useMaterial3: true,
+              ),
+              child: child!,
+            );
+          },
+        ) ??
+        time;
     setState(() {});
   }
 

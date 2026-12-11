@@ -18,7 +18,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SettingsView extends ConsumerStatefulWidget {
-  const SettingsView({super.key});
+  const SettingsView({super.key, this.notificationService});
+
+  final NotificationService? notificationService;
 
   @override
   ConsumerState<SettingsView> createState() => _SettingsViewState();
@@ -34,7 +36,8 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   final debugMockCountController = TextEditingController(
     text: defaultMockEntryCount.toString(),
   );
-  final NotificationService _notificationService = NotificationService();
+  late final NotificationService _notificationService =
+      widget.notificationService ?? NotificationService();
 
   bool isDarkMode = true;
   bool hasNotifications = false;
@@ -673,6 +676,20 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         hour: notificationHour,
         minute: notificationMinute,
       ),
+      builder: (context, child) {
+        final theme = Theme.of(context);
+        if (theme.useMaterial3) {
+          return child!;
+        }
+        return Theme(
+          data: ThemeData.from(
+            colorScheme: theme.colorScheme,
+            textTheme: theme.textTheme,
+            useMaterial3: true,
+          ),
+          child: child!,
+        );
+      },
     );
 
     if (pickedTime != null) {
